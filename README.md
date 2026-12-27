@@ -1,35 +1,36 @@
 
 # IndicFind
+
 ### An Algorithmic Search and Intelligence Engine
 
-IndicFind is an individual **Design and Analysis of Algorithms (DAA)** project developed to implement, visualize, analyze and compare the performance of fundamental algorithms through an interactive graphical interface.
+IndicFind is a C++ and Python-based project that implements, analyzes, and compares different algorithms through an interactive graphical interface.
 
-The project combines C++ algorithm implementations with a Python-based GUI to provide an environment for experimenting with algorithms and understanding their performance.
+The project demonstrates how different algorithms perform using comparison counts and measured execution time.
+
+---
+
+## Performance Dashboard
+
+![IndicFind Performance Dashboard](docs/images/performance-dashboard.webp)
 
 ---
 
 ## Features
 
+- Implementation of searching algorithms.
+- Implementation of sorting algorithms.
+- String matching algorithm analysis.
+- Comparison of algorithm performance.
+- Execution-time measurement.
 - Interactive graphical user interface.
-- Algorithm execution and performance analysis.
-- Comparison of algorithm execution times.
-- Comparison of operation and character counts.
-- Graphical performance visualization.
-- Centralized Performance Dashboard.
-- Modular implementation of algorithms using C++.
+- Centralized performance dashboard.
+- Visual comparison through charts.
 
----
-
-## Core Modules
+## Algorithms Implemented
 
 ### 1. Searching Algorithms
 - Linear Search
 - Binary Search
-
-Metrics:
-- Number of comparisons
-- Average execution time
-- Search result index
 
 ### 2. Sorting Algorithms
 - Bubble Sort
@@ -39,38 +40,22 @@ Metrics:
 - Quick Sort
 - Selection Sort
 
-Metrics:
-- Number of comparisons
-- Swaps or shifts
-- Average execution time
-- Sorted output
-
 ### 3. String Matching Algorithms
 - Naive String Matching
 - Knuth-Morris-Pratt (KMP)
 
-Metrics:
-- Number of matches
-- Match indices
-- Character comparisons
-- Execution time
-
-### 4. Performance Dashboard
-
-A centralized dashboard that brings together the results of all three modules and presents algorithm performance information.
-
-Total implemented algorithms: **10**
+**Total: 10 algorithms**
 
 ---
 
-## Technologies Used
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | C++ | Algorithm implementation |
-| Python | GUI development and integration |
-| CustomTkinter | Graphical user interface |
-| Matplotlib | Performance charts |
+| Python | GUI and integration |
+| CustomTkinter | Graphical interface |
+| Matplotlib | Performance visualization |
 | Git | Version control |
 | GitHub | Project hosting |
 
@@ -81,70 +66,49 @@ Total implemented algorithms: **10**
 ```text
 IndicFind/
 │
+├── algorithms/
+├── analysis/
+├── docs/
+│   └── images/
+│       └── performance-dashboard.webp
+│
 ├── gui/
 │   ├── main.py
+│   ├── performance_dashboard.py
+│   ├── results_manager.py
 │   ├── searching_gui.py
 │   ├── sorting_gui.py
-│   ├── string_matching_gui.py
-│   ├── performance_dashboard.py
-│   └── results_manager.py
+│   └── string_matching_gui.py
 │
+├── menu/
 ├── searching/
-│   ├── linear_search.cpp
-│   ├── linear_search.exe
-│   ├── binary_search.cpp
-│   └── binary_search.exe
-│
 ├── sorting/
-│   ├── bubble_sort.cpp
-│   ├── heap_sort.cpp
-│   ├── insertion_sort.cpp
-│   ├── merge_sort.cpp
-│   ├── quick_sort.cpp
-│   ├── selection_sort.cpp
-│   └── corresponding executable files
-│
 ├── string_matching/
-│   ├── naive_search.cpp
-│   ├── naive_search.exe
-│   ├── kmp_search.cpp
-│   └── kmp_search.exe
 │
-└── README.md
+├── main.cpp
+├── README.md
+└── .gitignore
 ```
 
 ---
 
-## Installation and Setup
+## Installation and Execution
 
 ### Requirements
-- Python 3
-- C++ compiler (G++)
+- Python
+- C++ compiler
 - CustomTkinter
 - Matplotlib
 
-### Install Python Dependencies
+### Install Python dependencies
 
 ```bash
 pip install customtkinter matplotlib
 ```
 
-### Compile C++ Programs
-
-Compile each C++ source file into its corresponding executable.
-
-Example:
-
-```bash
-g++ searching/linear_search.cpp -o searching/linear_search.exe
-g++ searching/binary_search.cpp -o searching/binary_search.exe
-```
-
-Compile the remaining sorting and string matching programs similarly.
-
 ### Run IndicFind
 
-Navigate to the GUI directory:
+Open the project directory and execute:
 
 ```bash
 cd gui
@@ -153,59 +117,39 @@ python main.py
 
 ---
 
-## How to Use
-
-1. Launch IndicFind using `main.py`.
-2. Select the desired analyzer from the main menu.
-3. Enter the required input.
-4. Run the algorithm comparison.
-5. View execution results and performance charts.
-6. Open the Performance Dashboard to review results from all modules.
-7. Use the Refresh option after running an analyzer to update the dashboard.
-
----
-
 ## Performance Analysis
 
-IndicFind evaluates algorithms using measurable performance metrics, including:
+IndicFind evaluates algorithms using:
 
-- Comparisons
-- Swaps and shifts
-- Character comparisons
+- Number of comparisons
 - Execution time
-- Matching results
+- Algorithm performance comparison
+- Graphical performance visualization
 
-Execution times are dependent on hardware, compiler optimization, input size and system conditions. Results should be interpreted as experimental measurements rather than universal benchmarks.
+The dashboard presents the results of all three modules in one place.
 
----
-
-## Project Information
-
-**Project Name:** IndicFind
-
-**Domain:** Design and Analysis of Algorithms
-
-**Project Type:** Individual Project
-
-**Programming Languages:** C++ and Python
-
-**Project Status:** Core Development Completed
+**Note:** Execution times are measured experimentally and can vary depending on hardware, input size, and measurement overhead. They should not be treated as universal benchmarks.
 
 ---
 
-## Future Improvements
+## Project Status
 
-- Advanced algorithm visualization.
-- More searching and sorting algorithms.
-- Additional string matching techniques.
-- Space complexity analysis.
-- Support for larger datasets.
-- Exportable performance reports.
+Core development completed.
+
+All 10 implemented algorithms have been integrated into the analysis workflow.
 
 ---
 
 ## Author
 
-Developed as an individual academic and portfolio project.
+**Aditya Khandayataray**
 
-**IndicFind — Explore Algorithms. Measure Performance. Understand Efficiency.**
+B.Tech – Computer Science and Engineering (AI & ML)
+
+VSSUT, Burla
+
+GitHub: [elevenPROMPTS](https://github.com/elevenPROMPTS)
+
+---
+
+*Built as an individual Design and Analysis of Algorithms (DAA) project.*
