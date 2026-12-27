@@ -1,68 +1,90 @@
-
 #include <iostream>
+#include <chrono>
+#include <algorithm>
 using namespace std;
+using namespace chrono;
 
-int binarySearch(int arr[], int n, int target) {
+const int BATCHES = 10;
+const int RUNS_PER_BATCH = 100000;
 
+int binarySearch(int arr[], int n, int target, int &comparisons) {
     int low = 0;
     int high = n - 1;
-    int comparisons = 0;
+
+    comparisons = 0;
 
     while (low <= high) {
-
         int mid = low + (high - low) / 2;
-
         comparisons++;
 
-        if (arr[mid] == target) {
-            cout << "Comparisons: " << comparisons << endl;
+        if (arr[mid] == target)
             return mid;
-        }
-
-        else if (arr[mid] < target) {
+        else if (arr[mid] < target)
             low = mid + 1;
-        }
-
-        else {
+        else
             high = mid - 1;
-        }
     }
 
-    cout << "Comparisons: " << comparisons << endl;
     return -1;
 }
 
 int main() {
+    int n, target;
+    cin >> n;
 
-    cout << "==================================" << endl;
-    cout << "          INDICFIND" << endl;
-    cout << "          Binary Search" << endl;
-    cout << "==================================" << endl;
+    if (n <= 0)
+        return 1;
 
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = 5;
+    int* arr = new int[n];
 
-    int target;
+    for (int i = 0; i < n; i++)
+        cin >> arr[i];
 
-    cout << "\nSorted Array: ";
-
-    for (int i = 0; i < n; i++) {
-        cout << arr[i] << " ";
-    }
-
-    cout << "\n\nEnter element to search: ";
     cin >> target;
 
-    int result = binarySearch(arr, n, target);
+    // Sorting happens outside the benchmark.
+    sort(arr, arr + n);
 
-    if (result != -1) {
-        cout << "Element found at index: " << result << endl;
-    }
-    else {
-        cout << "Element not found!" << endl;
+    // Get correct result and comparisons once.
+    int comparisons = 0;
+    int result = binarySearch(arr, n, target, comparisons);
+
+    // Warm-up.
+    int warmupComparisons = 0;
+    binarySearch(arr, n, target, warmupComparisons);
+
+    volatile long long benchmarkSink = 0;
+    double totalBatchTime = 0.0;
+
+    for (int batch = 0; batch < BATCHES; batch++) {
+        long long resultSum = 0;
+
+        auto start = steady_clock::now();
+
+        for (int i = 0; i < RUNS_PER_BATCH; i++) {
+            resultSum += binarySearch(
+                arr, n, target, comparisons
+            );
+        }
+
+        auto stop = steady_clock::now();
+
+        benchmarkSink = resultSum;
+
+        double batchTime =
+            duration<double, nano>(stop - start).count();
+
+        totalBatchTime += batchTime;
     }
 
-    cout << "==================================" << endl;
+    double averageTime =
+        totalBatchTime / (BATCHES * RUNS_PER_BATCH);
+
+    cout << result << " "
+         << comparisons << " "
+         << averageTime << endl;
+
+    delete[] arr;
 
     return 0;
 }
