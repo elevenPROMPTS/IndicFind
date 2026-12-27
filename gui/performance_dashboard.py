@@ -259,7 +259,7 @@ Matches: {string_matching['kmp']['matches']}
             widget.destroy()
 
         figure = Figure(
-            figsize=(11, 4),
+            figsize=(12, 4.5),
             dpi=100,
             facecolor="#1E293B"
         )
@@ -313,38 +313,90 @@ Matches: {string_matching['kmp']['matches']}
 
         if names:
 
-            ax1.bar(names, comparisons)
-            ax2.bar(names, times)
-
-            ax1.tick_params(
-                axis="x",
-                rotation=55,
-                colors="white",
-                labelsize=8
+            # Algorithm comparison chart
+            bars1 = ax1.bar(
+                names,
+                comparisons
             )
 
-            ax2.tick_params(
-                axis="x",
-                rotation=55,
-                colors="white",
-                labelsize=8
+            ax1.bar_label(
+                bars1,
+                padding=3,
+                color="white",
+                fontsize=8
             )
 
-            ax1.tick_params(axis="y", colors="white")
-            ax2.tick_params(axis="y", colors="white")
+            # Execution time chart
+            # Logarithmic scale makes large and small
+            # execution times visible together.
+            safe_times = [
+                max(float(value), 1.0)
+                for value in times
+            ]
+
+            bars2 = ax2.bar(
+                names,
+                safe_times
+            )
+
+            ax2.set_yscale("log")
+
+            ax2.bar_label(
+                bars2,
+                labels=[f"{value:.2g}" for value in times],
+                padding=3,
+                color="white",
+                fontsize=7
+            )
+
+            # Axis formatting
+            for ax in (ax1, ax2):
+
+                ax.tick_params(
+                    axis="x",
+                    rotation=55,
+                    colors="white",
+                    labelsize=8
+                )
+
+                ax.tick_params(
+                    axis="y",
+                    colors="white"
+                )
+
+                ax.grid(
+                    axis="y",
+                    alpha=0.15
+                )
+
+                ax.set_axisbelow(True)
+
+                for spine in ax.spines.values():
+                    spine.set_color("#334155")
 
             ax1.set_title(
                 "Algorithm Comparisons",
-                color="white"
+                color="white",
+                fontsize=12,
+                pad=12
             )
 
             ax2.set_title(
-                "Measured Execution Time",
+                "Measured Execution Time (Log Scale)",
+                color="white",
+                fontsize=12,
+                pad=12
+            )
+
+            ax1.set_ylabel(
+                "Number of Comparisons",
                 color="white"
             )
 
-            ax1.set_ylabel("Comparisons", color="white")
-            ax2.set_ylabel("Nanoseconds", color="white")
+            ax2.set_ylabel(
+                "Execution Time (Nanoseconds)",
+                color="white"
+            )
 
         else:
 
